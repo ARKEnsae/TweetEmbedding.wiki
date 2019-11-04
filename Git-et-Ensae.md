@@ -1,4 +1,7 @@
 # Manuel pour configurer git sur les postes Ensae
+
+## Faire un clone sur son ordinateur 
+
 1. Ouvrir `Git-bash` situé sous `W:\Bureau\Scientific_Apps\Git\`  
 2. Configurer son nom d'utilisateur : 
 ```
@@ -18,7 +21,7 @@ $ git config --global user.email "your_email@example.com"
 ```
 $ ssh-keygen -t rsa -C "your_email@example.com"
 ```
-La console demande alors le fichier où l'on souhaite enregistrer la clef, mettre par exemple la clef dans un dossier "ssh" sur le bureau :
+La console demande alors le fichier où l'on souhaite enregistrer la clef, mettre par exemple la clef dans un dossier "ssh" sur le bureau. Attention, quand on déplace le fichier de la clef SSH, ça ne fonctionne plus. Il vaut mieux la ranger dans un dossier plutôt que sur le bureau... Mais pas dans le dossier que l'on push sur github, pour des raisons de sécurité.
 ```
 W:/Bureau/ssh/id_rsa
 ```
@@ -41,7 +44,7 @@ Pour copier le projet, créé un dossier vide "StatApp", par exemple sur le bure
 $ git clone git@github.com:AQLT/StatApp.git W:/Bureau/StatApp
 ```
 
-# Résumé si clef SSH déjà créée
+### Résumé si clef SSH déjà créée
 
 ```
 git config --global user.name "AQLT"
@@ -49,4 +52,23 @@ git config --global user.email "your_email@example.com"
 eval $(ssh-agent -s)
 ssh-add W:/Bureau/ssh/id_rsa
 ssh -T git@github.com
+cd "W:/Bureau/StatApp"
+git clone git@github.com:AQLT/StatApp.git 
 ```
+## Faire un pull
+
+Mieux vaut faire cette étape avant de faire un push
+
+```
+git pull
+```
+
+## Faire un push
+
+```
+cd "W:/Bureau/StatApp/StatApp"
+git add .
+git commit -m "[message descriptif]"
+git push
+```
+
