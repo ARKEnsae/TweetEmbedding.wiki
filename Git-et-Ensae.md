@@ -72,3 +72,7 @@ git commit -m "[message descriptif]"
 git push
 ```
 
+## Changement de repo
+
+git remote set-url origin https://github.com/ARKEnsae/TweetEmbedding.git
+
